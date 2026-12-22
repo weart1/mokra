@@ -1,0 +1,35 @@
+:root{--ink:#17302f;--paper:#f6f7f4;--soft:#e3e9e5;--mute:#5a6d6a;--panel:#17302f;--accent:#ff8a6b;--r:22px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 "Golos Text","Segoe UI",system-ui,sans-serif}
+header,main,footer{max-width:1160px;margin:auto;padding:20px}
+header,footer,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between}nav{gap:20px}footer{color:var(--mute);margin-top:60px}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.btn:hover,.card:hover{text-decoration:none}
+.logo{font-size:28px;font-weight:800;letter-spacing:-.04em}
+h1{font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-.03em;margin:0 0 16px;text-wrap:balance}
+h2{font-size:20px;margin:28px 0 12px}h3{font-size:18px;margin:14px 0 2px}p{margin:0 0 16px}.card p{margin:0}
+button,input{font:inherit;color:inherit}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;border:0;border-radius:var(--r);padding:17px 26px;font-weight:600;cursor:pointer}
+.btn:hover,.round:hover{filter:brightness(1.07)}.btn:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.small{padding:9px 17px;border-radius:16px}.dark{background:var(--ink);color:#fff}.soft{background:var(--soft)}
+.main{background:var(--accent);color:#2b120a}.ghost{background:#ffffff24;color:#fff}
+.pic,.thumb{border-radius:28px;overflow:hidden}.pic svg,.pic img,.thumb svg,.thumb img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;margin-bottom:56px}.hero p{max-width:42ch;color:var(--mute);font-size:19px}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px;margin-top:22px}
+.product,.checkout{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}.product h1{font-size:40px}.back{display:block;margin-bottom:18px;color:var(--mute)}
+.buy{background:var(--panel);color:#fff;border-radius:32px;padding:26px;margin:28px 0}.price{font-size:38px;font-weight:800;line-height:1.1}
+.split{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:18px 0}.split span,.legend{color:#b4c7c3}
+.round{width:44px;height:44px;border-radius:50%;border:2px solid #8aa39e88;background:none;cursor:pointer}.round[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:700}
+.bar{display:grid;grid-template-columns:1fr 3fr;gap:10px}.bar i{height:6px;border-radius:6px;background:#ffffff33}.bar i:first-child{background:var(--accent)}
+.legend{display:grid;grid-template-columns:1fr 3fr;gap:10px;font-size:14px;margin:8px 0 20px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+dl div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--soft)}dt{color:var(--mute)}dd{margin:0;text-align:right}
+#items{list-style:none;padding:0;margin:0}#items li{display:grid;grid-template-columns:72px 1fr auto auto;gap:14px;align-items:center;padding:12px 0}#items span{color:var(--mute)}.thumb{border-radius:16px}.qty{display:flex;align-items:center;gap:10px}
+label.field{display:block;margin-bottom:12px}.field input{display:block;width:100%;margin-top:4px;padding:14px 18px;border:2px solid var(--soft);border-radius:18px;background:#fff}
+fieldset{border:0;padding:0;margin:0}legend{font-size:20px;font-weight:700;padding:0;margin:20px 0 12px}.opt{display:flex;gap:12px;padding:15px 18px;border-radius:18px;background:var(--soft);margin-bottom:10px;cursor:pointer}.opt:has(:checked){box-shadow:inset 0 0 0 2px var(--ink)}.opt input{accent-color:var(--ink)}
+.buy .main{width:100%}.buy .actions .main{width:auto}#today{color:#b4c7c3;min-height:26px;margin:6px 0 16px}
+dialog{border:0;border-radius:32px;padding:32px;max-width:440px;color:var(--ink)}dialog::backdrop{background:#17302f99}
+@media(max-width:800px){.hero,.product,.checkout{grid-template-columns:minmax(0,1fr);gap:28px}#grid{grid-template-columns:1fr 1fr;gap:22px 14px}.pic{border-radius:22px}.product h1{font-size:32px}}
+@media(max-width:480px){.btn{padding:16px 12px}.small{padding:9px 15px}.buy{padding:20px}.split{flex-wrap:wrap}#items li{grid-template-columns:60px 1fr auto}#items li>b{grid-column:2/4}h3{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
