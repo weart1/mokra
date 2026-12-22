@@ -1,9 +1,10 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Оформление — Мокра</title><link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css"></head>
 <body data-page="checkout"><main>
-<h1>Оформление</h1><div id="empty" hidden><p>В корзине пока пусто.</p><a class="btn main" href="index.html#catalog">Выбрать куртку</a></div>
-<form id="order" class="checkout"><div><ul id="items"></ul></div><div>
-<h2 style="margin-top:0">Доставка</h2><label class="field">Имя<input name="name" autocomplete="name" required></label><label class="field">Телефон<input name="tel" type="tel" autocomplete="tel" required></label><label class="field">Адрес<input name="address" autocomplete="street-address" required></label>
-<fieldset id="pay"><legend>Оплата</legend><label class="opt"><input type="radio" name="pay" value="card" checked>Картой онлайн</label><label class="opt"><input type="radio" name="pay" value="sbp">СБП</label><label class="opt"><input type="radio" name="pay" value="split"><span id="split-label"></span></label></fieldset>
-<div class="buy"><div class="price" id="sum"></div><div id="today"></div><button class="btn main">Перейти к оплате</button></div></div></form>
-<dialog id="done"><h2 style="margin-top:0">Оплата ещё не подключена</h2><p>Это демо-режим: заказ не отправлен, деньги не списаны.</p><form method="dialog"><button class="btn main">Понятно</button></form></dialog>
+<h1 class="page">Оформление</h1><div id="empty" hidden><p style="margin-bottom:20px">В корзине пока пусто.</p><a class="btn main" href="index.html#catalog">Выбрать куртку</a></div>
+<form id="order" class="checkout"><div>
+<div class="h3">Доставка</div><div class="fields"><label class="field">Имя<input name="name" autocomplete="name" required></label><label class="field">Телефон<input name="tel" type="tel" autocomplete="tel" required></label><label class="field wide">Адрес<input name="address" autocomplete="street-address" required></label></div>
+<fieldset id="pay"><legend>Оплата</legend><div class="opts"><label class="opt"><input type="radio" name="pay" value="card" checked>Картой</label><label class="opt"><input type="radio" name="pay" value="sbp">СБП</label><label class="opt"><input type="radio" name="pay" value="split"><span id="split-label"></span></label></div></fieldset>
+<p class="note">Данные карты вводятся на странице платёжного сервиса.</p></div>
+<div class="bag"><div class="h3">Корзина</div><ul id="items"></ul><div class="total"><span class="h3">Итого</span><span class="price" id="sum"></span></div><div id="today"></div><button class="btn main">Перейти к оплате</button></div></form>
+<dialog id="done"><h2>Оплата ещё не подключена</h2><p>Это демо-режим: заказ не отправлен, деньги не списаны.</p><form method="dialog"><button class="btn main">Понятно</button></form></dialog>
 </main><script src="js/products.js"></script><script src="js/app.js"></script></body></html>
