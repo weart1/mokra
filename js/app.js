@@ -4,11 +4,7 @@ const find = id => PRODUCTS.find(p => p.id === id);
 
 /* Рисунки товаров */
 const ART = {
-  coat: c => `<path d="M160 92q40-44 80 0l46 34 34 110-38 12-18-52 14 134H122l14-134-18 52-38-12 34-110z" fill="${c}"/><path d="M160 92q40-44 80 0-8 42-40 46-32-4-40-46z" fill="#0003"/><path d="M200 138v192" stroke="#0004" stroke-width="4"/><path d="M144 244h36m40 0h36" stroke="#0004" stroke-width="8" stroke-linecap="round"/><g fill="#fff"><circle cx="211" cy="170" r="5"/><circle cx="211" cy="214" r="5"/><circle cx="211" cy="284" r="5"/></g>`,
-  boots: c => { const b = `<path d="M0 0h70v138q56 8 58 48H0z" fill="${c}"/><path d="M0 0h70v24H0z" fill="#fff5"/><path d="M-4 184h136v18H-4z" fill="#0006"/>`; return `<g transform="translate(74 94)">${b}</g><g transform="translate(200 116)">${b}</g>`; },
-  umbrella: c => `<path d="M200 84v210q0 34 30 34t30-30" fill="none" stroke="#6b4a32" stroke-width="10" stroke-linecap="round"/><path d="M60 208Q74 88 200 82q126 6 140 126-24-24-47 0-23-24-46 0-23-24-47 0-24-24-47 0-23-24-46 0-23-24-47 0z" fill="${c}"/><path d="M200 82q-46 40-47 126 23-24 47 0 24-24 47 0-1-86-47-126z" fill="#fff3"/>`,
-  hat: c => `<path d="M126 206q6-92 74-92t74 92z" fill="${c}"/><path d="M126 202h148l54 58q-128 44-256 0z" fill="${c}"/><path d="M126 202h148l54 58q-128 44-256 0z" fill="#0002"/><path d="M126 200h148" stroke="#fff8" stroke-width="8"/>`,
-  bag: c => `<path d="M160 104q0-40 40-40t40 40" fill="none" stroke="#0006" stroke-width="10"/><rect x="112" y="96" width="176" height="236" rx="34" fill="${c}"/><rect x="104" y="92" width="192" height="50" rx="20" fill="${c}"/><rect x="104" y="92" width="192" height="50" rx="20" fill="#fff3"/><rect x="136" y="222" width="128" height="84" rx="18" fill="#0003"/><path d="M200 100v88" stroke="#0005" stroke-width="12"/><rect x="184" y="168" width="32" height="26" rx="6" fill="#fff"/>`
+  coat: c => `<path d="M160 92q40-44 80 0l46 34 34 110-38 12-18-52 14 134H122l14-134-18 52-38-12 34-110z" fill="${c}"/><path d="M160 92q40-44 80 0-8 42-40 46-32-4-40-46z" fill="#0003"/><path d="M200 138v192" stroke="#0004" stroke-width="4"/><path d="M144 244h36m40 0h36" stroke="#0004" stroke-width="8" stroke-linecap="round"/><g fill="#fff"><circle cx="211" cy="170" r="5"/><circle cx="211" cy="214" r="5"/><circle cx="211" cy="284" r="5"/></g>`
 };
 const picture = p => p.photo
   ? `<img src="${p.photo}" alt="${p.name}">`
@@ -31,13 +27,14 @@ function split(sum, n) { const part = Math.floor(sum / n); return { part, first:
 
 function header() {
   document.body.insertAdjacentHTML("afterbegin", `<header><a class="logo" href="index.html">${SHOP.name}</a><nav><a href="index.html#catalog">Каталог</a><a class="btn small dark" href="checkout.html">Корзина <b id="badge" hidden></b></a></nav></header>`);
-  document.body.insertAdjacentHTML("beforeend", `<footer><span>${SHOP.name}</span><span>Вещи для мокрой погоды</span></footer>`);
+  document.body.insertAdjacentHTML("beforeend", `<footer><span>${SHOP.name}</span><span>Куртки для мокрой погоды</span></footer>`);
   badge();
 }
 
 function home() {
   $("#hero-art").innerHTML = picture(PRODUCTS[0]);
   const cats = ["Все", ...new Set(PRODUCTS.map(p => p.cat))];
+  $("#filters").hidden = cats.length < 3; // один раздел — фильтр не нужен
   const draw = cat => {
     $("#filters").innerHTML = cats.map(c => `<button class="btn small ${c === cat ? "dark" : "soft"}" aria-pressed="${c === cat}">${c}</button>`).join("");
     $("#grid").innerHTML = PRODUCTS.filter(p => cat === "Все" || p.cat === cat).map(p => `<a class="card" href="product.html?id=${p.id}"><div class="pic">${picture(p)}</div><h3>${p.name}</h3><p><b>${rub(p.price)}</b></p></a>`).join("");
